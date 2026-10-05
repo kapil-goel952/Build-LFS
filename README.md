@@ -1,138 +1,269 @@
 # Build-LFS
-# Build-LFS
 
-Build-LFS is a custom Debian-based general-purpose desktop Linux distribution assembled from existing open-source components.
+**Build-LFS** is a project for building a general-purpose graphical Linux distribution by combining mature, open-source components into a bootable system.
 
-## About
+The project uses **Debian Live and `live-build`** to assemble the system rather than implementing an operating system completely from scratch. The current distribution is based on **Debian 13 (Trixie)** and uses the **Xfce desktop environment**.
 
-The goal of this project is to learn how a functional graphical Linux distribution can be assembled by combining existing open-source software rather than implementing every operating-system component from scratch.
+> **Current distribution branding:** Kapil Linux
+> **Repository name:** Build-LFS
 
-Build-LFS currently uses Debian Live's `live-build` framework to assemble the operating system into a bootable ISO.
+---
 
-## Current Stack
+## Overview
 
-* Debian 13 (Trixie)
-* Linux kernel
-* Debian Live
-* live-build
-* systemd
-* Xfce Desktop
-* X.Org
-* LightDM
-* NetworkManager
-* PipeWire
-* WirePlumber
-* Mesa
-* Thunar
-* Firefox ESR
-* Synaptic
-* Calamares
-* QEMU
+The purpose of Build-LFS is to understand how the major components of a Linux desktop operating system fit together and how they can be assembled into a complete, bootable ISO.
 
-## Build Environment
+Instead of developing a kernel, desktop environment, drivers, and applications from scratch, the project combines existing open-source technologies and configures them into a single system.
 
-The project is currently built using:
+The project currently produces a **bootable graphical Linux Live ISO** that can be tested in a virtual machine using QEMU.
 
-* Windows
-* WSL 2
-* Ubuntu
+---
 
-The final system is a bootable Debian-based graphical Linux live ISO.
+## What This Project Uses
 
-## Project Structure
+The current system is built around the following technologies:
+
+* **Debian 13 (Trixie)**
+* **Linux kernel**
+* **Debian Live**
+* **live-build**
+* **systemd**
+* **Xfce Desktop**
+* **X.Org**
+* **LightDM**
+* **NetworkManager**
+* **PipeWire**
+* **WirePlumber**
+* **Mesa**
+* **Thunar**
+* **Firefox ESR**
+* **Synaptic**
+* **Calamares**
+* **QEMU**
+
+These components provide the foundation for a usable desktop Linux environment, including graphics, networking, audio, file management, software installation, web browsing, and virtual-machine testing.
+
+---
+
+## Development Environment
+
+The project is currently developed and built using:
+
+* **Windows**
+* **WSL 2**
+* **Ubuntu**
+* **x86-64 architecture**
+
+The build process runs inside the Linux environment provided by WSL 2, while QEMU is used to test the resulting ISO.
+
+---
+
+## Repository Structure
 
 ```text
 Build-LFS/
 ├── auto/
 │   └── config
+│
 ├── config/
 │   ├── package-lists/
 │   └── includes.chroot/
+│
 ├── scripts/
 │   ├── build.sh
 │   └── run-qemu.sh
-├── assets/
-├── docs/
+│
 ├── .gitignore
 └── README.md
 ```
 
-## Building
+### `auto/`
 
-The main live-build configuration is located at:
+Contains the main `live-build` configuration.
+
+The primary configuration file is:
 
 ```text
 auto/config
 ```
 
-Additional package selections are stored under:
+This defines the basic build parameters such as the Debian release, architecture, ISO type, repositories, and other live-build options.
+
+### `config/`
+
+Contains the operating-system customization used during the build.
+
+Important areas include:
 
 ```text
 config/package-lists/
 ```
 
-Build the system with:
+for package selection and:
+
+```text
+config/includes.chroot/
+```
+
+for files that need to be included inside the generated system.
+
+### `scripts/`
+
+Contains helper scripts that simplify common tasks.
+
+```text
+scripts/build.sh
+```
+
+Builds the Linux ISO using the project's live-build configuration.
+
+```text
+scripts/run-qemu.sh
+```
+
+Launches the generated ISO with QEMU for testing.
+
+---
+
+## Building the System
+
+Clone the repository:
+
+```bash
+git clone https://github.com/kapil-goel952/Build-LFS.git
+cd Build-LFS
+```
+
+Make sure the build script is executable:
+
+```bash
+chmod +x scripts/build.sh
+```
+
+Start the build:
 
 ```bash
 ./scripts/build.sh
 ```
 
-The generated ISO is intentionally excluded from Git.
+The build process uses the configuration stored in `auto/` and `config/` to create the bootable Linux image.
 
-## Testing
+> The generated ISO is intentionally excluded from Git so that large build artifacts do not become part of the source repository.
 
-The generated ISO can be tested with QEMU:
+---
+
+## Testing with QEMU
+
+After a successful build, the generated ISO can be tested using QEMU.
+
+Make the test script executable:
+
+```bash
+chmod +x scripts/run-qemu.sh
+```
+
+Run:
 
 ```bash
 ./scripts/run-qemu.sh
 ```
 
-## Current Status
+This allows the system to be tested in a virtual machine without installing it on physical hardware.
 
-The project currently produces a bootable graphical Linux live ISO containing an Xfce desktop environment and common desktop functionality.
+---
 
-Current components include:
+## Current Features
 
-* Graphical desktop
+The current Build-LFS system includes:
+
+* Bootable Linux Live ISO
+* Graphical Xfce desktop environment
 * Linux kernel
-* systemd
-* Networking
-* Audio
-* File manager
-* Web browser
-* Package management
-* Graphical installer framework
-* QEMU testing
+* systemd-based system
+* NetworkManager networking
+* PipeWire audio
+* File management with Thunar
+* Firefox ESR web browser
+* Software/package management
+* Synaptic
+* Calamares installer framework
+* QEMU-based virtual-machine testing
 
-## Long-Term Goals
+---
 
-Future development may include:
+## Project Goals
 
-* Custom branding
+The project is intended to grow gradually from a basic Debian-based live system into a more customized Linux distribution.
+
+Planned areas of development include:
+
+* Custom branding and identity
 * Custom wallpaper and themes
 * Custom boot screen
-* Custom application selection
-* Desktop customization
-* Improved installer configuration
-* Better hardware testing
-* Reproducible automated builds
-* GitHub Actions based builds
-* Release images
+* Better desktop customization
+* Customized application selection
+* Improved Calamares configuration
+* Hardware and compatibility testing
+* More automated and reproducible builds
+* GitHub Actions based build automation
+* Versioned ISO releases
+
+---
 
 ## Philosophy
 
-Build-LFS focuses on understanding how operating-system components fit together while reusing mature open-source projects wherever practical.
+Build-LFS focuses on **learning by building**.
 
-The project does not attempt to replace the Linux kernel, desktop environment, drivers, or other major system components with custom implementations.
+The project is not intended to replace the Linux kernel or recreate every operating-system component independently. Instead, it explores how existing open-source technologies can be integrated, configured, customized, and packaged into a complete Linux desktop system.
 
-## Project Name
+This approach makes it possible to understand:
 
-The GitHub repository is named **Build-LFS**.
+* how a Linux distribution is assembled,
+* how packages become part of a live filesystem,
+* how bootable ISO images are generated,
+* how desktop components interact,
+* and how a collection of open-source projects becomes a usable operating system.
 
-The current distribution branding used inside the system is **Kapil Linux**.
+---
+
+## Project Status
+
+Build-LFS is an **active development project**.
+
+The current build produces a Debian-based graphical Linux Live environment using the Xfce desktop and a collection of common desktop applications and system components.
+
+The project is currently focused on improving customization, automation, testing, and the overall user experience.
+
+---
+
+## Name
+
+The GitHub repository is named:
+
+**Build-LFS**
+
+The distribution currently uses the internal/system branding:
+
+**Kapil Linux**
+
+The repository name is retained as the project's development name.
+
+---
 
 ## License
 
-Build-LFS contains software from Debian and other open-source projects. Each component remains under its respective license.
+Build-LFS combines software and components from Debian and other open-source projects. Each external component remains subject to its own license.
 
-The licensing of the original Build-LFS configuration, scripts, and documentation will be documented separately.
+The licensing terms for the original Build-LFS configuration, scripts, and documentation will be defined separately as the project matures.
+
+---
+
+## Author
+
+**Kapil**
+
+GitHub:
+https://github.com/kapil-goel952
+
+Repository:
+https://github.com/kapil-goel952/Build-LFS
