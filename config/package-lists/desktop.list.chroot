@@ -21,6 +21,12 @@ synaptic
 
 calamares
 
+# Common firmware for wireless and graphics hardware
+firmware-linux
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+
 git
 curl
 wget

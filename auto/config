@@ -10,10 +10,10 @@ lb config noauto \
     --iso-application "Kapil Linux" \
     --iso-volume "KAPIL_LINUX" \
     --debian-installer none \
-    --archive-areas "main" \
+    --archive-areas "main contrib non-free non-free-firmware" \
     --apt-recommends true \
     --security true \
-    --updates false \
+    --updates true \
     --backports false \
     --initsystem systemd \
     --initramfs live-boot \
@@ -28,4 +28,5 @@ lb config noauto \
     --parent-mirror-chroot "https://deb.debian.org/debian/" \
     --parent-mirror-binary "https://deb.debian.org/debian/" \
     --parent-mirror-chroot-security "https://security.debian.org/debian-security/" \
+    --parent-mirror-binary-security "https://security.debian.org/debian-security/" \
     --bootappend-live "boot=live components username=kapil hostname=kapil"
